@@ -10,7 +10,165 @@
 <atom:link href="https://jianweicheong.codeberg.page/posts.xml" rel="self" type="application/rss+xml"/>
 <description>Personal page of Jian Wei Cheong</description>
 <generator>quarto-1.9.37</generator>
-<lastBuildDate>Sat, 05 Sep 2026 16:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 10 Oct 2026 16:00:00 GMT</lastBuildDate>
+<item>
+  <title>Using game engines (Bevy) for scientific simulations?</title>
+  <link>https://jianweicheong.codeberg.page/posts/game-engine-simulation.html</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="out-with-the-old" class="level1 page-columns page-full">
+<h1>Out with the old</h1>
+<p>Running simulations is part and parcel of being a scientist.</p>
+<p>Most simulations are simply numerical computations; run it once and plot some results. For this, scientists have long relied on Python, MATLAB, R, Julia, or Fortran, C, and C++ for the more computationally expensive stuff.</p>
+<p>These have served me well too, and if I require visualizations beyond simple plots, they typically covers them too (e.g., left video below).</p>
+<div class="quarto-layout-panel" data-fig-align="bottom" data-layout="[1.125,2]">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 36.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><video src="../media/posts/game-engine-simulation/bus.mp4" class="img-fluid" loop="true" autoplay="true" controls=""><a href="../media/posts/game-engine-simulation/bus.mp4">Video</a></video></p>
+<figcaption>Simulation of NTU’s campus bus route with <a href="https://juliadynamics.github.io/Agents.jl/stable/">Agents.jl</a> in Julia.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 64.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><video src="../media/posts/game-engine-simulation/ratchet_render.mp4" class="img-fluid" loop="true" autoplay="true" controls=""><a href="../media/posts/game-engine-simulation/ratchet_render.mp4">Video</a></video></p>
+<figcaption>Visualization of an information ratchet-tape system <span class="citation" data-cites="HeInformation2022">(He et al. 2022)</span> in <a href="https://www.blender.org/">Blender</a>.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>Recently, I’ve also been experimenting with <a href="https://www.blender.org/">Blender</a> as a visualization tool. Thanks to <a href="https://docs.blender.org/api/current/index.html">its integration with Python</a>, one can perform all their computations in Python, and simply “plot” them in Blender<sup>1</sup>.</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;See also <a href="../posts/betty-hill-star-map.html">this post</a> where I plotted our local stellar neighborhood with Blender. <video src="../media/posts/betty-hill-star-map/30pc_spin_fade_connections.webm" class="img-fluid" loop="true" autoplay="true" controls=""><a href="../media/posts/betty-hill-star-map/30pc_spin_fade_connections.webm">Video</a></video></p></div></div><p>Of course, even without Python, Blender is quite powerful in simulating physical systems, especially with <a href="https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/introduction.html">geometry nodes</a>. Combined with its beautiful rendering capabilities with <a href="https://www.blender.org/features/rendering/">Cycles</a>, it is great for scientific visualization (e.g., right video above).</p>
+<p>Still, despite my love for Blender, I find the hybrid Python + Blender workflow to be a little clunky, and I’ve never really been fond of Python for running simulation either.</p>
+<p>So what are the alternatives<sup>2</sup>?</p>
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;And I’m not ready for sorcery like <a href="https://www.opengl.org/">OpenGL</a> or <a href="https://www.raylib.com/">raylib</a> yet.</p></div></div><p>Videos games are some of the most complex world simulations we have. Complex system scientists run <a href="https://en.wikipedia.org/wiki/Cellular_Automaton">cellular automata</a> to study the science of complexity, all while there’s games like <a href="https://www.bay12games.com/dwarves/">Dwarf Fortress</a>, which is arguably the most complex cellular automaton-type simulation we have.</p>
+<p>So why not use a game engine?</p>
+<p>For one, I still have the same problem with the Python + Blender workflow, except this time it’s C# + <a href="https://unity.com/">Unity</a>, C++ + <a href="https://www.unrealengine.com/">Unreal</a>, or GDScript + <a href="https://godotengine.org/">Godot</a>.</p>
+<p>Thankfully though, there’s <a href="https://bevy.org/">Bevy</a>.</p>
+</section>
+<section id="in-with-the-new-bevy" class="level1 page-columns page-full">
+<h1>In with the new: Bevy</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><video src="../media/posts/game-engine-simulation/flocking.webm" class="img-fluid" loop="true" autoplay="true" controls=""><a href="../media/posts/game-engine-simulation/flocking.webm">Video</a></video></p>
+<figcaption>A bevy of “boid” with flocking behaviors (<a href="https://en.wikipedia.org/wiki/Boids">Boids</a>) running with <a href="https://bevy.org/">Bevy</a> in Rust in real-time.</figcaption>
+</figure>
+</div>
+<p>Released in 2020, <a href="https://bevy.org">Bevy</a> is a relatively new free and open source game engine in Rust. It is also quite experimental, having breaking changes every few releases. Yet, it has produced fantastic and beautiful games like <a href="https://en.wikipedia.org/wiki/Tiny_Glade">Tiny Glade</a>, <a href="https://store.steampowered.com/app/4410710/Fields_of_Aaru/">Fields of Aaru</a>, <a href="https://store.steampowered.com/app/2628450/Times_of_Progress/">Times of Progress</a>, and many more.</p>
+<p>More importantly for me, unlike other game engines, Bevy require no GUI or visual editor<sup>3</sup>. This means that the workflow is similar to traditional computations that scientists are familiar with, where everything is just code.</p>
+<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;Though it is a <a href="https://github.com/bevyengine/bevy/discussions/7100">planned feature</a>, and there are already alternatives like <a href="https://github.com/jbuehler23/jackdaw">Jackdaw</a>.</p></div></div><p>In addition to <a href="https://benchmarksgame-team.pages.debian.net/benchmarksgame/box-plot-summary-charts.html">its speed</a>, Rust is also a joy to write in with type and memory safeties, and one can achieve beautiful renders and visualizations thanks to Bevy’s ray-tracer <a href="https://jms55.github.io/posts/2026-09-18-solari-bevy-0-20/">Solari</a>.</p>
+<section id="interactivity" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="interactivity">Interactivity</h2>
+<p>You might have already noticed from the video above, being a game engine, the user can interact with their simulation freely in real-time. This is especially great when exploring the system that you are simulating.</p>
+<p>In fact, just imagine combining any feature of a video game into your scientific simulation:</p>
+<ul>
+<li>Freely changing the initial conditions</li>
+<li>Freely changing the position or properties of an agent that you are simulating live</li>
+<li>Saving and loading different states of the simulation</li>
+<li>Seeing the plots of some measures live</li>
+</ul>
+<p>I have always dreamed of a more efficient and convenient “UX” for scientific computational research.</p>
+<p>How many hundreds of times have you gone through the same old boring workflow of writing the same templates of codes, looping over multiple initial conditions, keeping track of quantities that you’re concerned about, running them, plotting the results, rinse and repeat<sup>4</sup>?</p>
+<div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;I’ve grown quite weary of writing the thousandth quantum system in Python/Julia that I’m genuinely making (albeit slowly) an interactive general open quantum system builder in Bevy.</p></div></div><p>And consider all the times in a group meeting where all we can show is some pre-made plots, and all we can say is “I’ll go back and check” when asked about what would happen if we changed something in our simulation?</p>
+<p>By spending some extra time and effort on coding upfront, we can put all of this behind us<sup>5</sup>.</p>
+<div class="no-row-height column-margin column-container"><div id="fn5"><p><sup>5</sup>&nbsp;If you are doing serious investigations into a particular system, rather than just one-off numerical computations, it’s probably worth it to spend the time and effort.</p></div></div></section>
+<section id="ecs-the-natural-abm" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="ecs-the-natural-abm">ECS, the natural ABM?</h2>
+<p>The bus route and flocking simulations above are what’s called an <a href="https://en.wikipedia.org/wiki/Agent-based_model">agent-based model (ABM)</a>, where a collection of autonomous agents or entities have certain behaviors, and react with their environment and one another under some rules<sup>6</sup>.</p>
+<div class="no-row-height column-margin column-container"><div id="fn6"><p><sup>6</sup>&nbsp;Agents.jl has a <a href="https://juliadynamics.github.io/Agents.jl/stable/comparison/#Table-based-comparison">table of comparison</a> between some popular ABM frameworks.</p></div></div><p>If you have even just one inkling of what a video game is, this sounds rather like one doesn’t it?</p>
+<p>Almost all games employ some version of this, and games that exploit this feature into gameplay are often called <em>systemic games</em><sup>7</sup>, where almost all systems inside the game interacts with one another, either to create a simulation, or to generate emergent gameplay.</p>
+<div class="no-row-height column-margin column-container"><div id="fn7"><p><sup>7</sup>&nbsp;<a href="https://www.youtube.com/watch?v=SnpAAX9CkIc">This video</a> by Game Maker’s Toolkit is a nice summary of systemic games.</p></div></div><p>This kind of games are especially suitable for a kind of programming paradigm called <a href="https://en.wikipedia.org/wiki/Entity_component_system">entity component system (ECS)</a>, that Bevy is based on.</p>
+<p>Let’s look at the flocking simulation as an example.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Flocking simulation</th>
+<th>ABM (object-oriented)</th>
+<th>ECS (data-oriented)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A bird</td>
+<td>Agent object</td>
+<td>Entity + Component</td>
+</tr>
+<tr class="even">
+<td>Bird’s position &amp; velocity</td>
+<td>State variables of agent object</td>
+<td>Component data</td>
+</tr>
+<tr class="odd">
+<td>Boid behaviors (separation, alignment, cohesion)</td>
+<td>Agent object’s methods</td>
+<td>System functions acting on the components of entities</td>
+</tr>
+<tr class="even">
+<td>Simulation progression</td>
+<td>Loop through each agent</td>
+<td>World tick</td>
+</tr>
+</tbody>
+</table>
+<p><br>
+</p>
+<p>In the traditional way to implement ABM (object-oriented), each agent carries its own states and update functions, i.e., each agent “knows what to do” in the simulation like an actual bird.</p>
+<p>On the other hand, in ECS (data-oriented/driven), an agent is an entity that is assigned some components, and is defined/identified by what components it is assigned. What we call a “bird” is just an ID attached with the components of position and velocity.</p>
+<p>Perhaps one could frame this philosophically: In the data-oriented ECS, a bird is only considered a bird if it has a position and velocity, while in the object-oriented ABM, a bird is a bird by definition.</p>
+<p>Furthermore, the ECS bird has to rely on the “world” or system to update its components, i.e., each agent “do not know what to do” in the simulation. The “world” will look at all entities who has certain components and whose components fulfill some conditions, and updates them accordingly.</p>
+<p>This is like if reality suddenly dictates that “everyone who wears glasses and live in Singapore are now taller by 1cm”, and updates them accordingly (ECS), as compared to each human having a secret “power” in them that once these conditions are fulfilled, will grow taller by 1cm (ABM).</p>
+<p>This somewhat less intuitive way of doing things turns out to have a lot of advantages in terms of scalability, parallelism, modularity, and performance <span class="citation" data-cites="TasnimEssence2026">(Tasnim and Zhao 2026)</span>, and is becoming more and more popular.</p>
+</section>
+<section id="no-limits" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="no-limits">No limits</h2>
+<p>Finally, as Rust is a general-purpose programming language, there really isn’t any limits to the kind of simulations you can run, especially with its <a href="https://crates.io/">huge ecosystem of Crates</a>.</p>
+<p>There’s <a href="https://docs.rs/ndarray/latest/ndarray/"><code>ndarray</code></a> for high-dimensional arrays, <a href="https://nalgebra.rs/"><code>nalgebra</code></a> or <a href="https://faer.veganb.tw/"><code>faer</code></a> for linear algebra, <a href="https://burn.dev/"><code>burn</code></a> or <a href="https://github.com/huggingface/candle"><code>candle</code></a> for machine learning, <a href="https://github.com/georust/geo"><code>geo</code></a> for geospatial computing, and of course <a href="https://pola.rs/"><code>polars</code></a> the superfast dataframe is supplanting the popular <a href="https://pandas.pydata.org/"><code>pandas</code></a> in Python, thanks to tools like <a href="https://pyo3.rs/"><code>pyo3</code></a> and <a href="https://www.maturin.rs/"><code>maturin</code></a> that allow the calling of Rust libraries in Python.</p>
+<p>You will write your scientific computations in Rust with memory safety, <a href="https://doc.rust-lang.org/book/ch16-00-concurrency.html">fearless concurrency</a>, modern features, and huge performance gains <span class="citation" data-cites="VeytsmanRewrite2024">(Veytsman et al. 2024)</span>, while Bevy is just another crate that will handle the rendering, interactivity, and ECS.</p>
+<p>Many people <a href="https://github.com/bevyengine/bevy/discussions/1678">also had the same idea</a> to use Bevy beyond game development<sup>8</sup>, <a href="https://github.com/cuppachino/bevy_logic">logic gate simulator</a>, <a href="https://github.com/biosustain/shu">app to plot metabolic map</a>, <a href="https://mo8it.com/blog/physics-simulations-in-bevy/">simulating rigid bodies</a>, <a href="https://www.fslabs.ca/">visualizing spatial data</a>, <a href="https://github.com/AOS55/bevy-sph">fluid simulation</a>, and even <a href="https://github.com/TeamAtomECS/AtomECS/">cold atom simulations</a> are some examples.</p>
+<div class="no-row-height column-margin column-container"><div id="fn8"><p><sup>8</sup>&nbsp;There’s a <a href="https://www.youtube.com/watch?v=XyXMKuclTcQ">great talk</a> by <a href="https://github.com/alice-i-cecile">Alice Cecile</a> at the Scientific Computing for Rust 2025 workshop, who’s a developer of Bevy and who used to be a complex system ecologist.</p></div><div id="fn9"><p><sup>9</sup>&nbsp;Bevy is also cross platform, allowing one to run their interactive simulations on Windows, MacOS, Linux, Android, iOS, and even the web with WebGL2 or WebGPU. See some examples of running on the web <a href="https://bevy.org/examples/">here</a>.</p></div></div><p>With Bevy, computational scientists can gain a fundamentally different workflow where interactivity becomes native to their simulations, beyond the same old run and wait cycle<sup>9</sup>.</p>
+<p>As a final demonstration, here’s a simple three-body interaction rendered in Bevy with around 200 lines of code, demonstrating that it also has the potential for scientific visualization like Blender.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><video src="../media/posts/game-engine-simulation/3body.webm" class="img-fluid" loop="true" autoplay="true" controls=""><a href="../media/posts/game-engine-simulation/3body.webm">Video</a></video></p>
+<figcaption>Three-body interaction in Bevy.</figcaption>
+</figure>
+</div>
+
+
+
+</section>
+</section>
+
+
+<a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0">
+<div id="ref-HeInformation2022" class="csl-entry">
+He, Lianjie, Andri Pradana, Jian Wei Cheong, and Lock Yue Chew. 2022. <span>“Information Processing Second Law for an Information Ratchet with Finite Tape.”</span> <em>Phys. Rev. E</em> 105 (May): 054131. <a href="https://doi.org/10.1103/PhysRevE.105.054131">https://doi.org/10.1103/PhysRevE.105.054131</a>.
+</div>
+<div id="ref-TasnimEssence2026" class="csl-entry">
+Tasnim, Anisha, and Tian Zhao. 2026. <span>“The Essence of Entity Component System.”</span> In <em>Proceedings of the 41st ACM/SIGAPP Symposium on Applied Computing</em>, 1320–29. SAC ’26. ACM. <a href="https://doi.org/10.1145/3748522.3779910">https://doi.org/10.1145/3748522.3779910</a>.
+</div>
+<div id="ref-VeytsmanRewrite2024" class="csl-entry">
+Veytsman, Willow, Shuang Zhai, Chen Ding, and Adam B. Sefkow. 2024. <span>“Rewrite It in Rust: A Computational Physics Case Study.”</span> <a href="https://arxiv.org/abs/2410.19146">https://arxiv.org/abs/2410.19146</a>.
+</div>
+</div></section></div> ]]></description>
+  <category>programming</category>
+  <category>software</category>
+  <category>physics</category>
+  <guid>https://jianweicheong.codeberg.page/posts/game-engine-simulation.html</guid>
+  <pubDate>Sat, 10 Oct 2026 16:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Can you teach programming in 15 minutes?</title>
   <link>https://jianweicheong.codeberg.page/posts/program-15-min.html</link>

@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/game-engine-simulation.html",
       "/posts/program-15-min.html",
       "/posts/spooky-action.html",
       "/posts/r-heart.html",
@@ -18,6 +19,7 @@
   {
     "listing": "/posts.html",
     "items": [
+      "/posts/game-engine-simulation.html",
       "/posts/program-15-min.html",
       "/posts/spooky-action.html",
       "/posts/r-heart.html",
