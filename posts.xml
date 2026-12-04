@@ -96,7 +96,7 @@
 <p>Running simulations is part and parcel of being a scientist.</p>
 <p>Most simulations are simply numerical computations; run it once and plot some results. For this, scientists have long relied on Python, MATLAB, R, Julia, or Fortran, C, and C++ for the more computationally expensive stuff.</p>
 <p>These have served me well too, and if I require visualizations beyond simple plots, they typically covers them too (e.g., left video below).</p>
-<div class="quarto-layout-panel" data-fig-align="bottom" data-layout="[1.125,2]">
+<div class="quarto-layout-panel" data-layout="[1.125,2]" data-fig-align="bottom">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 36.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
@@ -9195,6 +9195,179 @@ font-style: inherit;">=</span> rhos[:n]</span></code></pre></div></div>
   <category>linux</category>
   <guid>https://jianweicheong.codeberg.page/posts/why-fedora.html</guid>
   <pubDate>Fri, 31 Mar 2023 16:00:00 GMT</pubDate>
+</item>
+<item>
+  <title></title>
+  <link>https://jianweicheong.codeberg.page/media/posts/llm-guide-physics/benchmark_plot_summary.html</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="benchmark-weightage-plotting-style-summary" class="level1">
+
+<section id="benchmark-weightage" class="level2">
+
+<section id="overall-score-100" class="level3">
+
+<ul>
+<li><strong>Physics Research (60.0% total):</strong>
+<ul>
+<li><code>CritPt v2</code> (Hard subset): 25.0%</li>
+<li><code>AA-Omniscience v1.1:Net Score</code> (STEM subset): 15.0%</li>
+<li><code>GDP.pdf</code> (STEM subset): 10.0%</li>
+<li><code>HLE-Diamond</code>: 10.0%</li>
+</ul></li>
+<li><strong>Scientific Computation (40.0% total):</strong>
+<ul>
+<li><code>Terminal-Bench-Science 0.1</code> (Physical, Mathematical, and Earth Sciences subset): 25.0%</li>
+<li><code>Terminal-Bench 4.1</code>: 15.0%</li>
+</ul></li>
+</ul>
+</section>
+<section id="normalized-sub-plots" class="level3">
+
+<ul>
+<li><strong>FrontierPhysics (Standalone):</strong> 100.0%.</li>
+<li><strong>Physics Research (Normalized to 100%):</strong>
+<ul>
+<li><code>CritPt v2</code> (Hard subset)</li>
+<li><code>AA-Omniscience v1.1:Net Score</code> (STEM subset)</li>
+<li><code>GDP.pdf</code> (STEM subset)</li>
+<li><code>HLE-Diamond</code></li>
+</ul></li>
+<li><strong>Scientific Computation (Normalized to 100%):</strong>
+<ul>
+<li><code>Terminal-Bench-Science 0.1</code> (Physical, Mathematical, and Earth Sciences subset)</li>
+<li><code>Terminal-Bench 4.1</code></li>
+</ul></li>
+<li><strong>Combined With FrontierPhysics:</strong> 20% + 80%
+<ul>
+<li>FrontierPhysics (20%)</li>
+<li>Physics Research (<code>CritPt v2</code>, <code>AA-Omniscience</code>, <code>HLE-Diamond</code>, <code>GDP.pdf</code>)</li>
+<li>Scientific Computation (<code>Terminal-Bench-Science 0.1</code>, <code>Terminal-Bench 4.1</code>)</li>
+</ul></li>
+</ul>
+</section>
+<section id="missing-data-na-handling" class="level3">
+
+<ul>
+<li>Exclude models with missing data from plots where they have missing data.</li>
+<li>Negative <code>AA-Omniscience v1.1:Net Score</code> values are retained as negative contributions.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="plotting-style" class="level2">
+
+<section id="layout-orientation" class="level3">
+
+<ul>
+<li><strong>Chart Type:</strong> Vertical bar plot (<code>x</code> = model, <code>y</code> = weighted score on a 0–100 scale).</li>
+<li><strong>Sorting:</strong> Highest to lowest score from left to right; models with <code>NA</code> on standalone <code>FrontierPhysics</code> are placed at the far right with an <code>NA</code> label.</li>
+<li><strong>Figure Size &amp; Resolution:</strong> <code>15.5 × 8.2</code> inches at <code>200 DPI</code>, white background (<code>#FFFFFF</code>).</li>
+<li><strong>Margins:</strong> <code>left=0.06</code>, <code>right=0.98</code>, <code>top=0.77</code>, <code>bottom=0.25</code>.</li>
+</ul>
+</section>
+<section id="typography-axes-gridlines" class="level3">
+
+<ul>
+<li><strong>Font:</strong> Sans-serif (<code>DejaVu Sans</code> / <code>Arial</code> / <code>Helvetica</code>).</li>
+<li><strong>Title &amp; Subtitle:</strong> Left-aligned at top (<code>15pt</code> bold <code>#0F172A</code> title; <code>9.5pt</code> <code>#475569</code> subtitle).</li>
+<li><strong>X-Axis Labels:</strong> Model names rotated <code>40°</code> (<code>ha="right"</code>, <code>rotation_mode="anchor"</code>, <code>8.8pt</code>, <code>#1E293B</code>).</li>
+<li><strong>Bar Value Labels:</strong> Centered directly above each bar (<code>7.8pt</code> semibold <code>#334155</code>, 1 decimal place).</li>
+<li><strong>Grid &amp; Spines:</strong> Dashed horizontal y-axis gridlines (<code>#CBD5E1</code>, <code>alpha=0.5</code>); top and right spines hidden; bottom and left spines in <code>#94A3B8</code>.</li>
+</ul>
+</section>
+<section id="legend-partial-data-styling" class="level3">
+
+<ul>
+<li><strong>Legend Placement:</strong> Centered at the top above the plot area (<code>loc="lower center"</code>, <code>bbox_to_anchor=(0.5, 1.02)</code>, <code>ncol=6</code>, <code>#F8FAFC</code> fill, <code>#E2E8F0</code> border).</li>
+</ul>
+</section>
+<section id="provider-color-palette" class="level3">
+
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Provider</th>
+<th style="text-align: left;">Hex Color</th>
+<th style="text-align: left;">Provider</th>
+<th style="text-align: left;">Hex Color</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Alibaba</td>
+<td style="text-align: left;"><code>#FF6A00</code></td>
+<td style="text-align: left;">MiniMax</td>
+<td style="text-align: left;"><code>#EC4899</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: left;"><code>#D97757</code></td>
+<td style="text-align: left;">Mistral</td>
+<td style="text-align: left;"><code>#E11D48</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Baidu</td>
+<td style="text-align: left;"><code>#2563EB</code></td>
+<td style="text-align: left;">Moonshot AI</td>
+<td style="text-align: left;"><code>#0EA5E9</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DeepSeek</td>
+<td style="text-align: left;"><code>#4F46E5</code></td>
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: left;"><code>#10A37F</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Google</td>
+<td style="text-align: left;"><code>#4285F4</code></td>
+<td style="text-align: left;">SpaceXAI</td>
+<td style="text-align: left;"><code>#1F2937</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">InclusionAI</td>
+<td style="text-align: left;"><code>#84CC16</code></td>
+<td style="text-align: left;">Tencent</td>
+<td style="text-align: left;"><code>#14B8A6</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Meta</td>
+<td style="text-align: left;"><code>#0668E1</code></td>
+<td style="text-align: left;">Thinking Machines</td>
+<td style="text-align: left;"><code>#64748B</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Xiaomi</td>
+<td style="text-align: left;"><code>#F59E0B</code></td>
+<td style="text-align: left;">Z.ai</td>
+<td style="text-align: left;"><code>#8B5CF6</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Reflection</td>
+<td style="text-align: left;"><code>#701A75</code></td>
+<td style="text-align: left;">StepFun</td>
+<td style="text-align: left;"><code>#15803D</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sapiens AI</td>
+<td style="text-align: left;"><code>#B45309</code></td>
+<td style="text-align: left;">Amazon</td>
+<td style="text-align: left;"><code>#FFDA75</code></td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a> ]]></description>
+  <guid>https://jianweicheong.codeberg.page/media/posts/llm-guide-physics/benchmark_plot_summary.html</guid>
+  <pubDate>Fri, 04 Dec 2026 04:50:11 GMT</pubDate>
 </item>
 </channel>
 </rss>

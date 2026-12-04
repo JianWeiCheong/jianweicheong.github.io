@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/media/posts/llm-guide-physics/benchmark_plot_summary.html",
       "/posts/peer-review-science-publishing.html",
       "/posts/game-engine-simulation.html",
       "/posts/program-15-min.html",
@@ -20,6 +21,7 @@
   {
     "listing": "/posts.html",
     "items": [
+      "/media/posts/llm-guide-physics/benchmark_plot_summary.html",
       "/posts/peer-review-science-publishing.html",
       "/posts/game-engine-simulation.html",
       "/posts/program-15-min.html",
