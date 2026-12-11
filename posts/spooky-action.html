@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -13,10 +13,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -28,7 +31,6 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -59,10 +61,10 @@ div.csl-indent {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-highlight-style-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-highlight-style-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-186443fee0ce56bfb78f10fbae861024.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-0cc39faf37b94f5502d2652a7ba817e9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -292,7 +294,7 @@ window.Quarto = {
 <p>Let’s look at the timeline:</p>
 <ul>
 <li><p>1927: Einstein first raised his issues with quantum mechanics at the fifth Solvey conference, arguing that it is incomplete. He used the term “peculiar mechanism of action at a distance” <span class="citation" data-cites="BacciagaluppiQuantum2009">(<a href="#ref-BacciagaluppiQuantum2009" role="doc-biblioref">Bacciagaluppi and Valentini 2009, 485–87</a>)</span>.</p></li>
-<li><p>1935: Einstein, Podolsky, and Rosen published the famous <a href="https://en.wikipedia.org/wiki/Einstein%E2%80%93Podolsky%E2%80%93Rosen_paradox">EPR paper</a> that introduced quantum entanglement. There is no mention of the phrase “action at a distance” in the paper <span class="citation" data-cites="EinsteinEPR1935">(<a href="#ref-EinsteinEPR1935" role="doc-biblioref">Einstein, Podolsky, and Rosen 1935</a>)</span>.</p></li>
+<li><p>1935: Einstein, Podolsky, and Rosen published the famous <a href="https://en.wikipedia.org/wiki/Einstein%E2%80%93Podolsky%E2%80%93Rosen_paradox">EPR paper</a> that introduced quantum entanglement. There is no mention of the phrase “action at a distance” in the paper <span class="citation" data-cites="EinsteinEPR1935">(<a href="#ref-EinsteinEPR1935" role="doc-biblioref">Einstein et al. 1935</a>)</span>.</p></li>
 <li><p>1947: In a letter to Max Born where Einstein maintains his position that quantum mechanics is incomplete, the term “spooky actions at a distance” was used and popularized <span class="citation" data-cites="BornBornEinstein1971">(<a href="#ref-BornBornEinstein1971" role="doc-biblioref">Born et al. 1971, 157–58</a>)</span>.</p></li>
 </ul>
 <p>It seems to me that the Einstein’s “action at a distance” problem with quantum mechanics predates the concept of quantum entanglement, and that the case of the two entangled particles in the EPR paper that everyone parrots now is simply one example that demonstrates the issue.</p>
@@ -444,9 +446,9 @@ Figure&nbsp;1: The red lines visualize the position wavefunction of the photon, 
 </section>
 
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-BacciagaluppiQuantum2009" class="csl-entry" role="listitem">
-Bacciagaluppi, Guido, and Antony Valentini. 2009. <span>“Quantum Theory at the Crossroads: Reconsidering the 1927 Solvay Conference.”</span> <a href="https://arxiv.org/abs/quant-ph/0609184">https://arxiv.org/abs/quant-ph/0609184</a>.
+Bacciagaluppi, Guido, and Antony Valentini. 2009. <em>Quantum Theory at the Crossroads: Reconsidering the 1927 Solvay Conference</em>. <a href="https://arxiv.org/abs/quant-ph/0609184">https://arxiv.org/abs/quant-ph/0609184</a>.
 </div>
 <div id="ref-BornBornEinstein1971" class="csl-entry" role="listitem">
 Born, Max, Hedwig Born, Irene Born, and Albert Einstein. 1971. <em>The Born-Einstein Letters: Correspondence Between Albert Einstein and Max and Hedwig Born from 1916 to 1955</em>. Walker.
