@@ -1,3 +1,7 @@
 .imghover:hover {
   -webkit-transform: scale(3, 3);
 }
+
+.quarto-about-solana .about-entity .about-image {
+  align-self: flex-end;
+}
