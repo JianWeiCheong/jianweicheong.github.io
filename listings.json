@@ -2,7 +2,6 @@
   {
     "listing": "/index.html",
     "items": [
-      "/posts/peer-review-science-publishing.html",
       "/posts/game-engine-simulation.html",
       "/posts/program-15-min.html",
       "/posts/spooky-action.html",
@@ -14,13 +13,13 @@
       "/posts/quantum-computing.html",
       "/posts/life-conspiracy.html",
       "/posts/haskell-numerical.html",
-      "/posts/why-fedora.html"
+      "/posts/why-fedora.html",
+      "/posts/peer-review-science-publishing.html"
     ]
   },
   {
     "listing": "/posts.html",
     "items": [
-      "/posts/peer-review-science-publishing.html",
       "/posts/game-engine-simulation.html",
       "/posts/program-15-min.html",
       "/posts/spooky-action.html",
@@ -32,7 +31,8 @@
       "/posts/quantum-computing.html",
       "/posts/life-conspiracy.html",
       "/posts/haskell-numerical.html",
-      "/posts/why-fedora.html"
+      "/posts/why-fedora.html",
+      "/posts/peer-review-science-publishing.html"
     ]
   }
 ]

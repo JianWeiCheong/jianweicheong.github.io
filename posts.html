@@ -77,7 +77,7 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-general-posts .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
@@ -90,7 +90,35 @@ ul.task-list li input[type="checkbox"] {
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-general-posts'] = new List('listing-general-posts', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-thoughts-posts .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-date-modified','listing-date','listing-title','listing-reading-time',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] },{ data: ['listing-reading-time-sort'] }],
+      
+      searchColumns: ["listing-date","listing-title","listing-author"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-thoughts-posts'] = new List('listing-thoughts-posts', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -234,15 +262,274 @@ window.Quarto = {
 </header>
 
 
-
-
-
-
-<div class="quarto-listing quarto-listing-container-table" id="listing-listing">
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">General</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Thoughts</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="listing-general-posts" class="quarto-listing quarto-listing-container-table">
 <div class="listing-actions-group">
    <div class="input-group input-group-sm quarto-listing-sort">
     <span class="input-group-text"><i class="bi bi-sort-down"></i></span>
-    <select id="listing-listing-sort" class="form-select" aria-label="Order By" onchange="window['quarto-listings']['listing-listing'].sort(this.options[this.selectedIndex].value, { order: this.options[this.selectedIndex].getAttribute('data-direction')})">
+    <select id="listing-general-posts-sort" class="form-select" aria-label="Order By" onchange="window['quarto-listings']['listing-general-posts'].sort(this.options[this.selectedIndex].value, { order: this.options[this.selectedIndex].getAttribute('data-direction')})">
+      <option value="" disabled="" selected="" hidden="">Order By</option>
+      <option value="index" data-direction="asc">Default</option>
+      <option value="listing-date-modified-sort" data-direction="asc">
+        Modified - Oldest
+      </option>
+      <option value="listing-date-modified-sort" data-direction="desc">
+        Modified - Newest
+      </option>
+      <option value="listing-date-sort" data-direction="asc">
+        Date - Oldest
+      </option>
+      <option value="listing-date-sort" data-direction="desc">
+        Date - Newest
+      </option>
+      <option value="listing-title-sort" data-direction="asc">
+        Title
+      </option>
+      <option value="listing-reading-time-sort" data-direction="asc">
+        Reading Time (Low to High)
+      </option>
+      <option value="listing-reading-time-sort" data-direction="desc">
+        Reading Time (High to Low)
+      </option>
+    </select>
+  </div>
+    <div class="input-group input-group-sm quarto-listing-filter">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="text" class="search form-control" placeholder="Filter">
+    </div>
+</div>
+<table class="quarto-listing-table table">
+<thead>
+<tr>
+
+<th>
+<a class="sort" data-sort="listing-date-modified-sort" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Modified</a>
+</th>
+
+<th>
+<a class="sort" data-sort="listing-date-sort" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Date</a>
+</th>
+
+<th>
+<a class="sort" data-sort="listing-title-sort" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Title</a>
+</th>
+
+<th>
+<a class="sort" data-sort="listing-reading-time-sort" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Reading Time</a>
+</th>
+
+</tr>
+</thead>
+<tbody class="list">
+
+<tr data-index="0" data-categories="cHJvZ3JhbW1pbmclMkNzb2Z0d2FyZSUyQ3BoeXNpY3M=" data-listing-date-sort="1791648000000" data-listing-file-modified-sort="1791700395536" data-listing-date-modified-sort="1791648000000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1382" data-listing-title-sort="Using game engines (Bevy) for scientific simulations?" data-listing-filename-sort="game-engine-simulation.qmd">
+<td>
+<span class="listing-date-modified">Oct 11, 2026</span>
+</td>
+<td>
+<span class="listing-date">Oct 11, 2026</span>
+</td>
+<td>
+<a href="./posts/game-engine-simulation.html" class="title listing-title">Using game engines (Bevy) for scientific simulations?</a>
+</td>
+<td>
+<span class="listing-reading-time">7 min</span>
+</td>
+
+</tr>
+
+<tr data-index="1" data-categories="cHJvZ3JhbW1pbmc=" data-listing-date-sort="1788624000000" data-listing-file-modified-sort="1789740686020" data-listing-date-modified-sort="1788624000000" data-listing-reading-time-sort="15" data-listing-word-count-sort="2860" data-listing-title-sort="Can you teach programming in 15 minutes?" data-listing-filename-sort="program-15-min.qmd">
+<td>
+<span class="listing-date-modified">Sep 6, 2026</span>
+</td>
+<td>
+<span class="listing-date">Sep 6, 2026</span>
+</td>
+<td>
+<a href="./posts/program-15-min.html" class="title listing-title">Can you teach programming in 15 minutes?</a>
+</td>
+<td>
+<span class="listing-reading-time">15 min</span>
+</td>
+
+</tr>
+
+<tr data-index="2" data-categories="cGh5c2ljcyUyQ3BoaWxvc29waHk=" data-listing-date-sort="1785945600000" data-listing-file-modified-sort="1789741257751" data-listing-date-modified-sort="1785945600000" data-listing-reading-time-sort="16" data-listing-word-count-sort="3080" data-listing-title-sort="Spooky action at a distance is NOT about entanglement" data-listing-filename-sort="spooky-action.qmd">
+<td>
+<span class="listing-date-modified">Aug 6, 2026</span>
+</td>
+<td>
+<span class="listing-date">Aug 6, 2026</span>
+</td>
+<td>
+<a href="./posts/spooky-action.html" class="title listing-title">Spooky action at a distance is NOT about entanglement</a>
+</td>
+<td>
+<span class="listing-reading-time">16 min</span>
+</td>
+
+</tr>
+
+<tr data-index="3" data-categories="c29mdHdhcmUlMkNwcm9ncmFtbWluZw==" data-listing-date-sort="1781280000000" data-listing-file-modified-sort="1789741473870" data-listing-date-modified-sort="1781280000000" data-listing-reading-time-sort="29" data-listing-word-count-sort="5675" data-listing-title-sort="R is still where the heart is" data-listing-filename-sort="r-heart.qmd">
+<td>
+<span class="listing-date-modified">Jun 13, 2026</span>
+</td>
+<td>
+<span class="listing-date">Jun 13, 2026</span>
+</td>
+<td>
+<a href="./posts/r-heart.html" class="title listing-title">R is still where the heart is</a>
+</td>
+<td>
+<span class="listing-reading-time">29 min</span>
+</td>
+
+</tr>
+
+<tr data-index="4" data-categories="c29mdHdhcmU=" data-listing-date-sort="1749312000000" data-listing-file-modified-sort="1789721856218" data-listing-date-modified-sort="1779811200000" data-listing-reading-time-sort="12" data-listing-word-count-sort="2308" data-listing-title-sort="Useful tools for the academic" data-listing-filename-sort="tools-academic.qmd">
+<td>
+<span class="listing-date-modified">May 27, 2026</span>
+</td>
+<td>
+<span class="listing-date">Jun 8, 2025</span>
+</td>
+<td>
+<a href="./posts/tools-academic.html" class="title listing-title">Useful tools for the academic</a>
+</td>
+<td>
+<span class="listing-reading-time">12 min</span>
+</td>
+
+</tr>
+
+<tr data-index="5" data-categories="cHJvZ3JhbW1pbmclMkNzb2Z0d2FyZQ==" data-listing-date-sort="1772294400000" data-listing-file-modified-sort="1789717410181" data-listing-date-modified-sort="1772294400000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1330" data-listing-title-sort="Plotting with live preview in Typst with Lilaq" data-listing-filename-sort="typst-lilaq.qmd">
+<td>
+<span class="listing-date-modified">Mar 1, 2026</span>
+</td>
+<td>
+<span class="listing-date">Mar 1, 2026</span>
+</td>
+<td>
+<a href="./posts/typst-lilaq.html" class="title listing-title">Plotting with live preview in Typst with Lilaq</a>
+</td>
+<td>
+<span class="listing-reading-time">7 min</span>
+</td>
+
+</tr>
+
+<tr data-index="6" data-categories="cHJvZ3JhbW1pbmc=" data-listing-date-sort="1756483200000" data-listing-file-modified-sort="1789740743264" data-listing-date-modified-sort="1756483200000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1309" data-listing-title-sort="Scientific colormaps and why you should care" data-listing-filename-sort="colormaps.qmd">
+<td>
+<span class="listing-date-modified">Aug 30, 2025</span>
+</td>
+<td>
+<span class="listing-date">Aug 30, 2025</span>
+</td>
+<td>
+<a href="./posts/colormaps.html" class="title listing-title">Scientific colormaps and why you should care</a>
+</td>
+<td>
+<span class="listing-reading-time">7 min</span>
+</td>
+
+</tr>
+
+<tr data-index="7" data-categories="cHJvZ3JhbW1pbmclMkNmdW4lMkNmcmluZ2U=" data-listing-date-sort="1752681600000" data-listing-file-modified-sort="1789740805481" data-listing-date-modified-sort="1752681600000" data-listing-reading-time-sort="20" data-listing-word-count-sort="3821" data-listing-title-sort="The Betty Hill Star Map: Where are my aliens from?" data-listing-filename-sort="betty-hill-star-map.qmd">
+<td>
+<span class="listing-date-modified">Jul 17, 2025</span>
+</td>
+<td>
+<span class="listing-date">Jul 17, 2025</span>
+</td>
+<td>
+<a href="./posts/betty-hill-star-map.html" class="title listing-title">The Betty Hill Star Map: Where are my aliens from?</a>
+</td>
+<td>
+<span class="listing-reading-time">20 min</span>
+</td>
+
+</tr>
+
+<tr data-index="8" data-categories="cGh5c2ljcw==" data-listing-date-sort="1736524800000" data-listing-file-modified-sort="1789741635067" data-listing-date-modified-sort="1736524800000" data-listing-reading-time-sort="12" data-listing-word-count-sort="2244" data-listing-title-sort="An honest explanation of quantum computing" data-listing-filename-sort="quantum-computing.qmd">
+<td>
+<span class="listing-date-modified">Jan 11, 2025</span>
+</td>
+<td>
+<span class="listing-date">Jan 11, 2025</span>
+</td>
+<td>
+<a href="./posts/quantum-computing.html" class="title listing-title">An honest explanation of quantum computing</a>
+</td>
+<td>
+<span class="listing-reading-time">12 min</span>
+</td>
+
+</tr>
+
+<tr data-index="9" data-categories="cGh5c2ljcyUyQ3BoaWxvc29waHk=" data-listing-date-sort="1714492800000" data-listing-file-modified-sort="1789740864096" data-listing-date-modified-sort="1714492800000" data-listing-reading-time-sort="8" data-listing-word-count-sort="1499" data-listing-title-sort="Life as an entropic conspiracy" data-listing-filename-sort="life-conspiracy.qmd">
+<td>
+<span class="listing-date-modified">May 1, 2024</span>
+</td>
+<td>
+<span class="listing-date">May 1, 2024</span>
+</td>
+<td>
+<a href="./posts/life-conspiracy.html" class="title listing-title">Life as an entropic conspiracy</a>
+</td>
+<td>
+<span class="listing-reading-time">8 min</span>
+</td>
+
+</tr>
+
+<tr data-index="10" data-categories="c29mdHdhcmUlMkNwcm9ncmFtbWluZw==" data-listing-date-sort="1693843200000" data-listing-file-modified-sort="1789738517609" data-listing-date-modified-sort="1693843200000" data-listing-reading-time-sort="15" data-listing-word-count-sort="2971" data-listing-title-sort="Haskell for numerical computation?" data-listing-filename-sort="haskell-numerical.qmd">
+<td>
+<span class="listing-date-modified">Sep 5, 2023</span>
+</td>
+<td>
+<span class="listing-date">Sep 5, 2023</span>
+</td>
+<td>
+<a href="./posts/haskell-numerical.html" class="title listing-title">Haskell for numerical computation?</a>
+</td>
+<td>
+<span class="listing-reading-time">15 min</span>
+</td>
+
+</tr>
+
+<tr data-index="11" data-categories="c29mdHdhcmUlMkNsaW51eA==" data-listing-date-sort="1680278400000" data-listing-file-modified-sort="1789716808692" data-listing-date-modified-sort="1680278400000" data-listing-reading-time-sort="5" data-listing-word-count-sort="944" data-listing-title-sort="Why I recommend Fedora for new Linux users" data-listing-filename-sort="why-fedora.qmd">
+<td>
+<span class="listing-date-modified">Apr 1, 2023</span>
+</td>
+<td>
+<span class="listing-date">Apr 1, 2023</span>
+</td>
+<td>
+<a href="./posts/why-fedora.html" class="title listing-title">Why I recommend Fedora for new Linux users</a>
+</td>
+<td>
+<span class="listing-reading-time">5 min</span>
+</td>
+
+</tr>
+
+</tbody>
+</table>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p><strong>What’s this?</strong> My personal opinions on things that nobody asked about.</p>
+<p>(Not in RSS)</p>
+<div id="listing-thoughts-posts" class="quarto-listing quarto-listing-container-table">
+<div class="listing-actions-group">
+   <div class="input-group input-group-sm quarto-listing-sort">
+    <span class="input-group-text"><i class="bi bi-sort-down"></i></span>
+    <select id="listing-thoughts-posts-sort" class="form-select" aria-label="Order By" onchange="window['quarto-listings']['listing-thoughts-posts'].sort(this.options[this.selectedIndex].value, { order: this.options[this.selectedIndex].getAttribute('data-direction')})">
       <option value="" disabled="" selected="" hidden="">Order By</option>
       <option value="index" data-direction="asc">Default</option>
       <option value="listing-date-modified-sort" data-direction="asc">
@@ -313,202 +600,18 @@ window.Quarto = {
 
 </tr>
 
-<tr data-index="1" data-categories="cHJvZ3JhbW1pbmclMkNzb2Z0d2FyZSUyQ3BoeXNpY3M=" data-listing-date-sort="1791648000000" data-listing-file-modified-sort="1791700395536" data-listing-date-modified-sort="1791648000000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1382" data-listing-title-sort="Using game engines (Bevy) for scientific simulations?" data-listing-filename-sort="game-engine-simulation.qmd">
-<td>
-<span class="listing-date-modified">Oct 11, 2026</span>
-</td>
-<td>
-<span class="listing-date">Oct 11, 2026</span>
-</td>
-<td>
-<a href="./posts/game-engine-simulation.html" class="title listing-title">Using game engines (Bevy) for scientific simulations?</a>
-</td>
-<td>
-<span class="listing-reading-time">7 min</span>
-</td>
-
-</tr>
-
-<tr data-index="2" data-categories="cHJvZ3JhbW1pbmc=" data-listing-date-sort="1788624000000" data-listing-file-modified-sort="1789740686020" data-listing-date-modified-sort="1788624000000" data-listing-reading-time-sort="15" data-listing-word-count-sort="2860" data-listing-title-sort="Can you teach programming in 15 minutes?" data-listing-filename-sort="program-15-min.qmd">
-<td>
-<span class="listing-date-modified">Sep 6, 2026</span>
-</td>
-<td>
-<span class="listing-date">Sep 6, 2026</span>
-</td>
-<td>
-<a href="./posts/program-15-min.html" class="title listing-title">Can you teach programming in 15 minutes?</a>
-</td>
-<td>
-<span class="listing-reading-time">15 min</span>
-</td>
-
-</tr>
-
-<tr data-index="3" data-categories="cGh5c2ljcyUyQ3BoaWxvc29waHk=" data-listing-date-sort="1785945600000" data-listing-file-modified-sort="1789741257751" data-listing-date-modified-sort="1785945600000" data-listing-reading-time-sort="16" data-listing-word-count-sort="3080" data-listing-title-sort="Spooky action at a distance is NOT about entanglement" data-listing-filename-sort="spooky-action.qmd">
-<td>
-<span class="listing-date-modified">Aug 6, 2026</span>
-</td>
-<td>
-<span class="listing-date">Aug 6, 2026</span>
-</td>
-<td>
-<a href="./posts/spooky-action.html" class="title listing-title">Spooky action at a distance is NOT about entanglement</a>
-</td>
-<td>
-<span class="listing-reading-time">16 min</span>
-</td>
-
-</tr>
-
-<tr data-index="4" data-categories="c29mdHdhcmUlMkNwcm9ncmFtbWluZw==" data-listing-date-sort="1781280000000" data-listing-file-modified-sort="1789741473870" data-listing-date-modified-sort="1781280000000" data-listing-reading-time-sort="29" data-listing-word-count-sort="5675" data-listing-title-sort="R is still where the heart is" data-listing-filename-sort="r-heart.qmd">
-<td>
-<span class="listing-date-modified">Jun 13, 2026</span>
-</td>
-<td>
-<span class="listing-date">Jun 13, 2026</span>
-</td>
-<td>
-<a href="./posts/r-heart.html" class="title listing-title">R is still where the heart is</a>
-</td>
-<td>
-<span class="listing-reading-time">29 min</span>
-</td>
-
-</tr>
-
-<tr data-index="5" data-categories="c29mdHdhcmU=" data-listing-date-sort="1749312000000" data-listing-file-modified-sort="1789721856218" data-listing-date-modified-sort="1779811200000" data-listing-reading-time-sort="12" data-listing-word-count-sort="2308" data-listing-title-sort="Useful tools for the academic" data-listing-filename-sort="tools-academic.qmd">
-<td>
-<span class="listing-date-modified">May 27, 2026</span>
-</td>
-<td>
-<span class="listing-date">Jun 8, 2025</span>
-</td>
-<td>
-<a href="./posts/tools-academic.html" class="title listing-title">Useful tools for the academic</a>
-</td>
-<td>
-<span class="listing-reading-time">12 min</span>
-</td>
-
-</tr>
-
-<tr data-index="6" data-categories="cHJvZ3JhbW1pbmclMkNzb2Z0d2FyZQ==" data-listing-date-sort="1772294400000" data-listing-file-modified-sort="1789717410181" data-listing-date-modified-sort="1772294400000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1330" data-listing-title-sort="Plotting with live preview in Typst with Lilaq" data-listing-filename-sort="typst-lilaq.qmd">
-<td>
-<span class="listing-date-modified">Mar 1, 2026</span>
-</td>
-<td>
-<span class="listing-date">Mar 1, 2026</span>
-</td>
-<td>
-<a href="./posts/typst-lilaq.html" class="title listing-title">Plotting with live preview in Typst with Lilaq</a>
-</td>
-<td>
-<span class="listing-reading-time">7 min</span>
-</td>
-
-</tr>
-
-<tr data-index="7" data-categories="cHJvZ3JhbW1pbmc=" data-listing-date-sort="1756483200000" data-listing-file-modified-sort="1789740743264" data-listing-date-modified-sort="1756483200000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1309" data-listing-title-sort="Scientific colormaps and why you should care" data-listing-filename-sort="colormaps.qmd">
-<td>
-<span class="listing-date-modified">Aug 30, 2025</span>
-</td>
-<td>
-<span class="listing-date">Aug 30, 2025</span>
-</td>
-<td>
-<a href="./posts/colormaps.html" class="title listing-title">Scientific colormaps and why you should care</a>
-</td>
-<td>
-<span class="listing-reading-time">7 min</span>
-</td>
-
-</tr>
-
-<tr data-index="8" data-categories="cHJvZ3JhbW1pbmclMkNmdW4lMkNmcmluZ2U=" data-listing-date-sort="1752681600000" data-listing-file-modified-sort="1789740805481" data-listing-date-modified-sort="1752681600000" data-listing-reading-time-sort="20" data-listing-word-count-sort="3821" data-listing-title-sort="The Betty Hill Star Map: Where are my aliens from?" data-listing-filename-sort="betty-hill-star-map.qmd">
-<td>
-<span class="listing-date-modified">Jul 17, 2025</span>
-</td>
-<td>
-<span class="listing-date">Jul 17, 2025</span>
-</td>
-<td>
-<a href="./posts/betty-hill-star-map.html" class="title listing-title">The Betty Hill Star Map: Where are my aliens from?</a>
-</td>
-<td>
-<span class="listing-reading-time">20 min</span>
-</td>
-
-</tr>
-
-<tr data-index="9" data-categories="cGh5c2ljcw==" data-listing-date-sort="1736524800000" data-listing-file-modified-sort="1789741635067" data-listing-date-modified-sort="1736524800000" data-listing-reading-time-sort="12" data-listing-word-count-sort="2244" data-listing-title-sort="An honest explanation of quantum computing" data-listing-filename-sort="quantum-computing.qmd">
-<td>
-<span class="listing-date-modified">Jan 11, 2025</span>
-</td>
-<td>
-<span class="listing-date">Jan 11, 2025</span>
-</td>
-<td>
-<a href="./posts/quantum-computing.html" class="title listing-title">An honest explanation of quantum computing</a>
-</td>
-<td>
-<span class="listing-reading-time">12 min</span>
-</td>
-
-</tr>
-
-<tr data-index="10" data-categories="cGh5c2ljcyUyQ3BoaWxvc29waHk=" data-listing-date-sort="1714492800000" data-listing-file-modified-sort="1789740864096" data-listing-date-modified-sort="1714492800000" data-listing-reading-time-sort="8" data-listing-word-count-sort="1499" data-listing-title-sort="Life as an entropic conspiracy" data-listing-filename-sort="life-conspiracy.qmd">
-<td>
-<span class="listing-date-modified">May 1, 2024</span>
-</td>
-<td>
-<span class="listing-date">May 1, 2024</span>
-</td>
-<td>
-<a href="./posts/life-conspiracy.html" class="title listing-title">Life as an entropic conspiracy</a>
-</td>
-<td>
-<span class="listing-reading-time">8 min</span>
-</td>
-
-</tr>
-
-<tr data-index="11" data-categories="c29mdHdhcmUlMkNwcm9ncmFtbWluZw==" data-listing-date-sort="1693843200000" data-listing-file-modified-sort="1789738517609" data-listing-date-modified-sort="1693843200000" data-listing-reading-time-sort="15" data-listing-word-count-sort="2971" data-listing-title-sort="Haskell for numerical computation?" data-listing-filename-sort="haskell-numerical.qmd">
-<td>
-<span class="listing-date-modified">Sep 5, 2023</span>
-</td>
-<td>
-<span class="listing-date">Sep 5, 2023</span>
-</td>
-<td>
-<a href="./posts/haskell-numerical.html" class="title listing-title">Haskell for numerical computation?</a>
-</td>
-<td>
-<span class="listing-reading-time">15 min</span>
-</td>
-
-</tr>
-
-<tr data-index="12" data-categories="c29mdHdhcmUlMkNsaW51eA==" data-listing-date-sort="1680278400000" data-listing-file-modified-sort="1789716808692" data-listing-date-modified-sort="1680278400000" data-listing-reading-time-sort="5" data-listing-word-count-sort="944" data-listing-title-sort="Why I recommend Fedora for new Linux users" data-listing-filename-sort="why-fedora.qmd">
-<td>
-<span class="listing-date-modified">Apr 1, 2023</span>
-</td>
-<td>
-<span class="listing-date">Apr 1, 2023</span>
-</td>
-<td>
-<a href="./posts/why-fedora.html" class="title listing-title">Why I recommend Fedora for new Linux users</a>
-</td>
-<td>
-<span class="listing-reading-time">5 min</span>
-</td>
-
-</tr>
-
 </tbody>
 </table>
 <div class="listing-no-matching d-none">No matching items</div>
-</div><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
