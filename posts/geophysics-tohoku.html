@@ -496,23 +496,23 @@ I022 94MAY01 1994.3299 49473  747 0  140.8   3368  0.402122   3955180  0.142023 
 <div aria-describedby="fig-i022-timeseries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 
 <style>
-  #altair-viz-5db780a5a3f04b819bb2cbb9194a8c48.vega-embed {
+  #altair-viz-7f3c56e304bf48ce970fb2ddf6ad7a3a.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-5db780a5a3f04b819bb2cbb9194a8c48.vega-embed details,
-  #altair-viz-5db780a5a3f04b819bb2cbb9194a8c48.vega-embed details summary {
+  #altair-viz-7f3c56e304bf48ce970fb2ddf6ad7a3a.vega-embed details,
+  #altair-viz-7f3c56e304bf48ce970fb2ddf6ad7a3a.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-5db780a5a3f04b819bb2cbb9194a8c48"></div>
+<div id="altair-viz-7f3c56e304bf48ce970fb2ddf6ad7a3a"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-5db780a5a3f04b819bb2cbb9194a8c48") {
-      outputDiv = document.getElementById("altair-viz-5db780a5a3f04b819bb2cbb9194a8c48");
+    if (outputDiv.id !== "altair-viz-7f3c56e304bf48ce970fb2ddf6ad7a3a") {
+      outputDiv = document.getElementById("altair-viz-7f3c56e304bf48ce970fb2ddf6ad7a3a");
     }
 
     const paths = {
@@ -576,7 +576,7 @@ Figure&nbsp;1: Easting of station I022.
 <p>Station <code>I022</code> is on the Boso Peninsula in Chiba Prefecture, east of Tokyo, quite close to the earthquake.</p>
 <p>After the earthquake, the displacement curve is nonlinear for several years before settling toward a slower trend. This is the postseismic transient, which includes effects such as afterslip and viscoelastic relaxation <span class="citation" data-cites="ozawa2011 sun2014">(<a href="#ref-ozawa2011" role="doc-biblioref">Ozawa et al. 2011</a>; <a href="#ref-sun2014" role="doc-biblioref">Sun et al. 2014</a>)</span>.</p>
 <p>Let’s zoom in to after 2017, where the trend looks somewhat linear, suggesting that the transient has largely decayed.</p>
-<div id="738f3b7a" class="cell" data-execution_count="2">
+<div id="52bb8f11" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>zoom <span class="op">=</span> (</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    df_i022</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">filter</span>(pl.col(<span class="st">"year"</span>) <span class="op">&gt;=</span> <span class="fl">2017.0</span>)</span>
@@ -620,23 +620,23 @@ Figure&nbsp;1: Easting of station I022.
 <div aria-describedby="fig-i022-zoom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 
 <style>
-  #altair-viz-2a538ec3a57d44fdbedf7bd02f306ee0.vega-embed {
+  #altair-viz-6c8e522330ae4a88ab6aee205002dafb.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-2a538ec3a57d44fdbedf7bd02f306ee0.vega-embed details,
-  #altair-viz-2a538ec3a57d44fdbedf7bd02f306ee0.vega-embed details summary {
+  #altair-viz-6c8e522330ae4a88ab6aee205002dafb.vega-embed details,
+  #altair-viz-6c8e522330ae4a88ab6aee205002dafb.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-2a538ec3a57d44fdbedf7bd02f306ee0"></div>
+<div id="altair-viz-6c8e522330ae4a88ab6aee205002dafb"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-2a538ec3a57d44fdbedf7bd02f306ee0") {
-      outputDiv = document.getElementById("altair-viz-2a538ec3a57d44fdbedf7bd02f306ee0");
+    if (outputDiv.id !== "altair-viz-6c8e522330ae4a88ab6aee205002dafb") {
+      outputDiv = document.getElementById("altair-viz-6c8e522330ae4a88ab6aee205002dafb");
     }
 
     const paths = {
@@ -708,7 +708,7 @@ y(t) &amp;= a + b(t - t_0)
        &amp;\quad+ c_2\cos(4\pi t) + s_2\sin(4\pi t),
 \end{align}</span></p>
 <p>where <span class="math inline">t</span> is decimal year, <span class="math inline">t_0</span> is the midpoint of the window, <span class="math inline">b</span> is the secular velocity in meters per year, and <span class="math inline">c_1</span>, <span class="math inline">s_1</span>, <span class="math inline">c_2</span>, <span class="math inline">s_2</span> are the harmonic coefficients.</p>
-<div id="dd3bd1f4" class="cell" data-execution_count="4">
+<div id="ee2ab7eb" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fitting with numpy's least squares</span></span>
@@ -793,23 +793,23 @@ y(t) &amp;= a + b(t - t_0)
 <div aria-describedby="fig-i022-zoom-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 
 <style>
-  #altair-viz-b034f2e158494ff4bd25982112d5886d.vega-embed {
+  #altair-viz-957fd0f388d748a58333b9677288485b.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-b034f2e158494ff4bd25982112d5886d.vega-embed details,
-  #altair-viz-b034f2e158494ff4bd25982112d5886d.vega-embed details summary {
+  #altair-viz-957fd0f388d748a58333b9677288485b.vega-embed details,
+  #altair-viz-957fd0f388d748a58333b9677288485b.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-b034f2e158494ff4bd25982112d5886d"></div>
+<div id="altair-viz-957fd0f388d748a58333b9677288485b"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-b034f2e158494ff4bd25982112d5886d") {
-      outputDiv = document.getElementById("altair-viz-b034f2e158494ff4bd25982112d5886d");
+    if (outputDiv.id !== "altair-viz-957fd0f388d748a58333b9677288485b") {
+      outputDiv = document.getElementById("altair-viz-957fd0f388d748a58333b9677288485b");
     }
 
     const paths = {
@@ -897,7 +897,7 @@ Figure&nbsp;3: Easting of station I022 after 2017 with fitting.
 ["0ABI",  68.354345, -341.183555, "IGS20", 1 ],
 ["0ABN",  65.033682, -338.667138, "IGS20", 1 ],</code></pre>
 <p>Note that the longitudes lie in <span class="math inline">[-360, 0]</span>, so we normalize them to the conventional <span class="math inline">[-180, 180]</span>, before applying a latitude and longitude bounding box to filter only stations in mainland Japan. As some offshore and non-Japanese stations also fall inside the bounding box, they are excluded explicitly.</p>
-<div id="8077945d" class="cell" data-execution_count="6">
+<div id="303b28c7" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>excluded_stations <span class="op">=</span> [<span class="st">"G102"</span>, <span class="st">"G109"</span>, <span class="st">"HOMI"</span>, <span class="st">"I057"</span>, <span class="st">"I059"</span>, <span class="st">"I060"</span>, <span class="st">"I113"</span>, <span class="st">"J020"</span>, <span class="st">"J106"</span>, <span class="st">"J194"</span>, <span class="st">"J231"</span>, <span class="st">"J232"</span>, <span class="st">"J233"</span>, <span class="st">"J235"</span>, <span class="st">"J252"</span>, <span class="st">"J382"</span>, <span class="st">"J383"</span>, <span class="st">"J458"</span>, <span class="st">"J487"</span>, <span class="st">"J527"</span>, <span class="st">"J565"</span>, <span class="st">"J599"</span>, <span class="st">"J600"</span>, <span class="st">"J601"</span>, <span class="st">"J602"</span>, <span class="st">"J668"</span>, <span class="st">"LAZO"</span>, <span class="st">"OLGA"</span>, <span class="st">"RUD2"</span>, <span class="st">"VLAV"</span>, <span class="st">"VLAD"</span>, <span class="st">"VLDV"</span>, <span class="st">"VLWK"</span>, <span class="st">"ULLE"</span>, <span class="st">"DOKD"</span>, <span class="st">"Z202"</span>, <span class="st">"J102"</span>, <span class="st">"J501"</span>, <span class="st">"X016"</span>, <span class="st">"J597"</span>, <span class="st">"J595"</span>, <span class="st">"I058"</span>, <span class="st">"J598"</span>, <span class="st">"J596"</span>, <span class="st">"X075"</span>, <span class="st">"X028"</span>, <span class="st">"X055"</span>, <span class="st">"I055"</span>, <span class="st">"I051"</span>, <span class="st">"J594"</span>]</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>df_japan <span class="op">=</span> (</span>
@@ -968,7 +968,7 @@ Figure&nbsp;3: Easting of station I022 after 2017 with fitting.
 <span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    encoding<span class="op">=</span><span class="st">"utf-8"</span>,</span>
 <span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Note that <code>altair</code> actually ships a Japan map, but it is low-poly and not as detailed as the <code>.geojson</code> that we will be using.</p>
-<div id="14251ffb" class="cell" data-execution_count="7">
+<div id="a6ce7867" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> altair <span class="im">as</span> alt</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> altair.datasets <span class="im">import</span> data</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -984,23 +984,23 @@ Figure&nbsp;3: Easting of station I022 after 2017 with fitting.
 <div class="cell-output cell-output-display" data-execution_count="7">
 
 <style>
-  #altair-viz-429a8759be0347c2a941a77d42ba2599.vega-embed {
+  #altair-viz-e220315c9ede45f0a6a401f2dfd1c420.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-429a8759be0347c2a941a77d42ba2599.vega-embed details,
-  #altair-viz-429a8759be0347c2a941a77d42ba2599.vega-embed details summary {
+  #altair-viz-e220315c9ede45f0a6a401f2dfd1c420.vega-embed details,
+  #altair-viz-e220315c9ede45f0a6a401f2dfd1c420.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-429a8759be0347c2a941a77d42ba2599"></div>
+<div id="altair-viz-e220315c9ede45f0a6a401f2dfd1c420"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-429a8759be0347c2a941a77d42ba2599") {
-      outputDiv = document.getElementById("altair-viz-429a8759be0347c2a941a77d42ba2599");
+    if (outputDiv.id !== "altair-viz-e220315c9ede45f0a6a401f2dfd1c420") {
+      outputDiv = document.getElementById("altair-viz-e220315c9ede45f0a6a401f2dfd1c420");
     }
 
     const paths = {
@@ -1115,23 +1115,23 @@ Figure&nbsp;3: Easting of station I022 after 2017 with fitting.
 <div aria-describedby="fig-station-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 
 <style>
-  #altair-viz-4b01b7f430b84dedac1c059bc174aa32.vega-embed {
+  #altair-viz-7ba4d7ceb52146b2b35f0cc21b79bb79.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-4b01b7f430b84dedac1c059bc174aa32.vega-embed details,
-  #altair-viz-4b01b7f430b84dedac1c059bc174aa32.vega-embed details summary {
+  #altair-viz-7ba4d7ceb52146b2b35f0cc21b79bb79.vega-embed details,
+  #altair-viz-7ba4d7ceb52146b2b35f0cc21b79bb79.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-4b01b7f430b84dedac1c059bc174aa32"></div>
+<div id="altair-viz-7ba4d7ceb52146b2b35f0cc21b79bb79"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-4b01b7f430b84dedac1c059bc174aa32") {
-      outputDiv = document.getElementById("altair-viz-4b01b7f430b84dedac1c059bc174aa32");
+    if (outputDiv.id !== "altair-viz-7ba4d7ceb52146b2b35f0cc21b79bb79") {
+      outputDiv = document.getElementById("altair-viz-7ba4d7ceb52146b2b35f0cc21b79bb79");
     }
 
     const paths = {
@@ -1206,7 +1206,7 @@ Figure&nbsp;4: Selected GPS stations in mainland Japan.
 <div class="callout-body-container callout-body">
 <p>But before that, there are a lot of stations with dirty data. This could be because of a lack of data during the window we care about, or that their time series are affected by local earthquakes.</p>
 <p>Therefore, we filter the stations to ensure that the stations that we use are well-behaved and don’t have these issues.</p>
-<div id="7846b5fe" class="cell" data-execution_count="9">
+<div id="809724f4" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>DATA_DIR <span class="op">=</span> Path(<span class="st">"data"</span>)</span>
@@ -1366,7 +1366,7 @@ Figure&nbsp;4: Selected GPS stations in mainland Japan.
 <span id="cb17-33"><a href="#cb17-33" aria-hidden="true" tabindex="-1"></a>df_velocity <span class="op">=</span> df_japan.join(pl.DataFrame(rows), on<span class="op">=</span><span class="st">"station"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
 <span id="cb17-34"><a href="#cb17-34" aria-hidden="true" tabindex="-1"></a>df_velocity.write_parquet(DATA_DIR <span class="op">/</span> <span class="st">"df_velocity.parquet"</span>)</span>
 <span id="cb17-35"><a href="#cb17-35" aria-hidden="true" tabindex="-1"></a>df_velocity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="69c81995" class="cell" data-execution_count="10">
+<div id="b0132aa6" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display" data-execution_count="9">
 <div><style>
 .dataframe > thead > tr,
@@ -1507,7 +1507,7 @@ Figure&nbsp;4: Selected GPS stations in mainland Japan.
 </div>
 <p>We can now plot a velocity field of the stations to see how the ground is moving across mainland Japan.</p>
 <p>Due to the large number of stations, instead of plotting each station separately, we average stations velocities within <span class="math inline">0.4^\circ</span> cells and requiring at least two stations per cell.</p>
-<div id="209bf875" class="cell" data-execution_count="11">
+<div id="fd756502" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pl.read_parquet(<span class="st">"data/df_velocity.parquet"</span>)</span>
@@ -1684,7 +1684,7 @@ m_5 &amp; m_6
 = \sqrt{m_4^2 + 2m_5^2 + m_6^2}.
 \end{equation}</span> It is invariant under rotation and combines <em>isotropic dilatation</em> with <em><a href="https://en.wikipedia.org/wiki/Shear_strength">shear</a></em> <span class="citation" data-cites="wu2011 allmendinger2007">(<a href="#ref-wu2011" role="doc-biblioref">Wu et al. 2011</a>; <a href="#ref-allmendinger2007" role="doc-biblioref">Allmendinger et al. 2007</a>)</span>.</p>
 <p>We can construct these triangles for our GPS stations using Delaunay triangulation (provided by <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.Delaunay.html">SciPy</a>).</p>
-<div id="4c3c2ee0" class="cell" data-execution_count="12">
+<div id="b5d5b288" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.spatial <span class="im">import</span> Delaunay</span>
@@ -1756,7 +1756,7 @@ m_5 &amp; m_6
 <span id="cb19-67"><a href="#cb19-67" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="791df6cc" class="cell" data-execution_count="13">
+<div id="4f4629b8" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>mesh <span class="op">=</span> (</span>
@@ -1807,9 +1807,9 @@ Figure&nbsp;7: Delaunay triangulation of the GPS stations.
 </figcaption>
 </figure>
 </div>
-<p>We filtered out triangles that have its longest edge longer than <span class="math inline">65</span> km to ignore triangles where the GPS stations are too far apart. Additionally, we also filter out triangles that have angles less than <span class="math inline">15</span> degrees to ignore triangles that are <a href="collinear">collinear</a> or too “squeezed” together.</p>
+<p>We filtered out triangles that have its longest edge longer than <span class="math inline">65</span> km to ignore triangles where the GPS stations are too far apart. Additionally, we also filter out triangles that have angles less than <span class="math inline">15</span> degrees to ignore triangles that are <a href="https://en.wikipedia.org/wiki/Collinearity">collinear</a> or too “squeezed” together.</p>
 <p>Now we estimate the strain-rate tensor for each triangle and compute the its magnitude<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>.</p>
-<div class="no-row-height column-margin column-container"><div id="fn5"><p><sup>5</sup>&nbsp;Note that the projection can distort east-west distances depending on the latitude, and so there will be an associated error to the computed strain rate (that becomes greater towards the North), which we will not bother to calculate. Other projections, such as <a href="https://en.wikipedia.org/wiki/Lambert_conformal_conic_projection">LCC</a> or <a href="https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system">UTM</a> could be better.</p></div></div><div id="bf04ecf7" class="cell" data-execution_count="14">
+<div class="no-row-height column-margin column-container"><div id="fn5"><p><sup>5</sup>&nbsp;Note that the projection can distort east-west distances depending on the latitude, and so there will be an associated error to the computed strain rate (that becomes greater towards the North), which we will not bother to calculate. Other projections, such as <a href="https://en.wikipedia.org/wiki/Lambert_conformal_conic_projection">LCC</a> or <a href="https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system">UTM</a> could be better.</p></div></div><div id="3710fc38" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> numpy.typing <span class="im">import</span> NDArray</span>
@@ -1886,7 +1886,7 @@ Figure&nbsp;7: Delaunay triangulation of the GPS stations.
 </details>
 </div>
 <p>Then we plot the strain-rate magnitude as a color map..</p>
-<div id="545ef988" class="cell" data-execution_count="15">
+<div id="9f66fe11" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>lon <span class="op">=</span> df_triangulation[<span class="st">"lon"</span>].to_numpy()</span>
@@ -2014,7 +2014,7 @@ Figure&nbsp;8: Strain rate in the 2004–2011 and 2017–2024 windows.
 </figure>
 </div>
 <p>Because the velocity fields changed (<a href="#fig-velocity-field" class="quarto-xref">Figure&nbsp;5</a>), the strain-rate field changes as well.</p>
-<div id="34548153" class="cell" data-execution_count="16">
+<div id="11b0358b" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>OVERLAY_ARROW_MIN_SIZE <span class="op">=</span> <span class="fl">18.0</span></span>
@@ -2172,7 +2172,7 @@ Figure&nbsp;9: Strain rate with velocity field overlaid.
 </figure>
 </div>
 <p>It’s not that clear, but you should notice that some of the bright spots correspond to regions where the velocity arrows are converging. This is expected to some degree because strain rate is derived from velocity differences, and we plot their correlation below to show how closely the two measures track each other.</p>
-<div id="f652a293" class="cell" data-execution_count="17">
+<div id="7dfe3ec4" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Relative velocity contrast: largest pairwise station-velocity</span></span>
@@ -2296,7 +2296,7 @@ Figure&nbsp;10: Strain rate versus relative velocity-field contrast for each tri
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="f6bcc173" class="cell" data-execution_count="18">
+<div id="130e53b3" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
@@ -2578,7 +2578,7 @@ Figure&nbsp;10: Strain rate versus relative velocity-field contrast for each tri
 </div>
 </div>
 <p>We can then overlay the earthquakes on the strain-rate map.</p>
-<div id="29a799c3" class="cell" data-execution_count="19">
+<div id="1966c922" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.path <span class="im">import</span> Path <span class="im">as</span> MplPath</span>
@@ -2744,7 +2744,7 @@ Figure&nbsp;11: Strain rate with <span class="math inline">M \geq 2.0</span> ear
 </div>
 <p>Again, while it is not that clear, you should notice that some high strain rate regions seem to host most earthquakes<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
 <div class="no-row-height column-margin column-container"><div id="fn7"><p><sup>7</sup>&nbsp;Note that we didn’t filter for the depth, e.g., deep events are mixed with shallow crustal events. There’s also no declustering, which means that aftershock sequences can dominate the event densities.</p></div></div><p>This is clearer if we plot an earthquake density as a function of strain rate.</p>
-<div id="e0299323" class="cell" data-execution_count="20">
+<div id="116341f4" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>earthquake_events <span class="op">=</span> pl.read_parquet(<span class="st">"data/japan_earthquakes.parquet"</span>)</span>
@@ -2937,7 +2937,7 @@ Figure&nbsp;12: Earthquake event density. Density is <span class="math inline">M
 <section id="time-evolution" class="level1 page-columns page-full">
 <h1>Time evolution</h1>
 <p>Finally, let’s look at how the velocity field, strain rates, and earthquake events change over time.</p>
-<div id="ca376a79" class="cell" data-execution_count="21">
+<div id="99938bab" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
@@ -3615,10 +3615,10 @@ Figure&nbsp;12: Earthquake event density. Density is <span class="math inline">M
 <span id="cb28-673"><a href="#cb28-673" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'Using existing animation at </span><span class="sc">{</span>anim_video_path<span class="sc">}</span><span class="ss">.'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fig-time-evolution" class="quarto-float quarto-figure quarto-figure-center anchored" loop="true" alt="Animation of three maps of Japan showing two-year moving-window estimates over time. The left panel shows the horizontal velocity field on a 0.4-degree grid with arrows colored and sized by speed. The middle panel shows triangles colored by strain rate on a logarithmic scale. The right panel repeats the strain-rate map with earthquakes from the same window overlaid as red circles scaled by magnitude. A timeline at the bottom highlights the current two-year window and marks the 2011 Tōhoku earthquake." poster="../media/posts/geophysics-tohoku/moving_window_velocity_strain_poster.jpg" preload="none" autoplay="true">
+<div id="fig-time-evolution" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Animation of three maps of Japan showing two-year moving-window estimates over time. The left panel shows the horizontal velocity field on a 0.4-degree grid with arrows colored and sized by speed. The middle panel shows triangles colored by strain rate on a logarithmic scale. The right panel repeats the strain-rate map with earthquakes from the same window overlaid as red circles scaled by magnitude. A timeline at the bottom highlights the current two-year window and marks the 2011 Tōhoku earthquake." autoplay="true" loop="true" poster="../media/posts/geophysics-tohoku/moving_window_velocity_strain_poster.jpg">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-time-evolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<video src="../media/posts/geophysics-tohoku/moving_window_velocity_strain.mp4" class="img-fluid" style="width:100.0%" autoplay="true" loop="true" preload="none" poster="../media/posts/geophysics-tohoku/moving_window_velocity_strain_poster.jpg" alt="Animation of three maps of Japan showing two-year moving-window estimates over time. The left panel shows the horizontal velocity field on a 0.4-degree grid with arrows colored and sized by speed. The middle panel shows triangles colored by strain rate on a logarithmic scale. The right panel repeats the strain-rate map with earthquakes from the same window overlaid as red circles scaled by magnitude. A timeline at the bottom highlights the current two-year window and marks the 2011 Tōhoku earthquake." controls=""><a href="../media/posts/geophysics-tohoku/moving_window_velocity_strain.mp4">Video</a></video>
+<video src="../media/posts/geophysics-tohoku/moving_window_velocity_strain.mp4" class="img-fluid" style="width:100.0%" autoplay="true" loop="true" poster="../media/posts/geophysics-tohoku/moving_window_velocity_strain_poster.jpg" alt="Animation of three maps of Japan showing two-year moving-window estimates over time. The left panel shows the horizontal velocity field on a 0.4-degree grid with arrows colored and sized by speed. The middle panel shows triangles colored by strain rate on a logarithmic scale. The right panel repeats the strain-rate map with earthquakes from the same window overlaid as red circles scaled by magnitude. A timeline at the bottom highlights the current two-year window and marks the 2011 Tōhoku earthquake." controls=""><a href="../media/posts/geophysics-tohoku/moving_window_velocity_strain.mp4">Video</a></video>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-time-evolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;13: Two-year moving-window estimates of the horizontal velocity field (left), strain rate (middle), and the strain rate with JMA <span class="math inline">M \geq 2.0</span> earthquakes from the same window overlaid (right).
