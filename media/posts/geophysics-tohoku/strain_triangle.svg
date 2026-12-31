@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Strain-rate illustration using a triangle and its inscribed circle</title>
+  <desc id="desc">Left: a triangle of three GPS stations with velocity arrows and an inscribed orange circle. Right: after a short time interval, the triangle is deformed and the circle has become an ellipse. The major axis is labeled extension and the minor axis is labeled contraction.</desc>
+
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 12 12" refX="11" refY="6"
+            markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 12 12" refX="11" refY="6"
+            markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 Z" fill="#d95f02"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 12 12" refX="11" refY="6"
+            markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 Z" fill="#4b5563"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="520" fill="#ffffff"/>
+
+  <line x1="600" y1="35" x2="600" y2="495" stroke="#e5e7eb" stroke-width="2"/>
+
+  <!-- Left panel: initial configuration -->
+  <g font-family="Helvetica, Arial, sans-serif">
+    <text x="315" y="55" text-anchor="middle" font-size="23" font-weight="700" fill="#111827">Before deformation</text>
+
+    <polygon points="180,435 450,435 315,115" fill="#eef5fb" stroke="#1f77b4" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="315" cy="345.4" r="89.6" fill="#fdf1e4" fill-opacity="0.85" stroke="#d95f02" stroke-width="3"/>
+
+    <!-- Station velocities -->
+    <line x1="180" y1="435" x2="141.7" y2="447.6" stroke="#0f766e" stroke-width="3" marker-end="url(#arrow-teal)"/>
+    <line x1="450" y1="435" x2="457.5" y2="401.0" stroke="#0f766e" stroke-width="3" marker-end="url(#arrow-teal)"/>
+    <line x1="315" y1="115" x2="354.6" y2="142.5" stroke="#0f766e" stroke-width="3" marker-end="url(#arrow-teal)"/>
+
+    <circle cx="180" cy="435" r="6" fill="#1f77b4" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="450" cy="435" r="6" fill="#1f77b4" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="315" cy="115" r="6" fill="#1f77b4" stroke="#ffffff" stroke-width="2"/>
+
+    <!-- Labels -->
+    <text x="62" y="263" font-size="17" font-weight="600" fill="#c2410c">inscribed circle</text>
+    <path d="M 201 261 L 244 289" fill="none" stroke="#d95f02" stroke-width="1.5"/>
+    <text x="365" y="120" font-size="17" font-weight="600" fill="#0f766e">velocity</text>
+  </g>
+
+  <!-- Right panel: after a short time interval -->
+  <g font-family="Helvetica, Arial, sans-serif">
+    <text x="850" y="55" text-anchor="middle" font-size="23" font-weight="700" fill="#111827">After a short time interval</text>
+
+    <!-- Deformed triangle -->
+    <polygon points="676.7,447.1 992.5,400.6 889.7,142.1" fill="#eef5fb" fill-opacity="0.8" stroke="#1f77b4" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Original triangle, for reference -->
+    <polygon points="715.0,434.6 985.0,434.6 850.0,114.6" fill="none" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="8 6" stroke-linejoin="round"/>
+
+    <!-- Deformed inscribed circle: ellipse with principal axes -->
+    <ellipse cx="850" cy="345.4" rx="112.0" ry="71.7" transform="rotate(-25 850 345.4)"
+             fill="#fdf1e4" fill-opacity="0.72" stroke="#d95f02" stroke-width="3"/>
+
+    <line x1="748.5" y1="392.3" x2="951.5" y2="297.7" stroke="#d95f02" stroke-width="2.5"
+          marker-start="url(#arrow-orange)" marker-end="url(#arrow-orange)"/>
+    <line x1="819.7" y1="280.1" x2="880.3" y2="409.9" stroke="#4b5563" stroke-width="2.2"
+          marker-start="url(#arrow-slate)" marker-end="url(#arrow-slate)"/>
+    <circle cx="850" cy="345.4" r="3.5" fill="#111827"/>
+
+    <!-- Labels -->
+    <text x="964" y="286" font-size="17" font-weight="600" fill="#c2410c">extension</text>
+    <text x="640" y="270" font-size="17" font-weight="600" fill="#4b5563">contraction</text>
+    <path d="M 733 265 L 818 280" fill="none" stroke="#4b5563" stroke-width="1.5"/>
+
+    <text x="1000" y="334" font-size="17" font-weight="600" fill="#c2410c">deformed circle</text>
+    <path d="M 956 330 L 994 326" fill="none" stroke="#d95f02" stroke-width="1.5"/>
+  </g>
+</svg>

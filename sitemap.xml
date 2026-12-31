@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jianweicheong.codeberg.page/network.html</loc>
-    <lastmod>2026-11-21T11:11:04.145Z</lastmod>
+    <lastmod>2026-12-31T15:59:57.344Z</lastmod>
   </url>
   <url>
     <loc>https://jianweicheong.codeberg.page/software.html</loc>
@@ -10,7 +10,11 @@
   </url>
   <url>
     <loc>https://jianweicheong.codeberg.page/index.html</loc>
-    <lastmod>2026-12-13T16:46:44.869Z</lastmod>
+    <lastmod>2026-12-31T15:51:45.168Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jianweicheong.codeberg.page/posts/petit-science.html</loc>
+    <lastmod>2026-12-31T15:52:50.952Z</lastmod>
   </url>
   <url>
     <loc>https://jianweicheong.codeberg.page/posts/game-engine-simulation.html</loc>
@@ -26,7 +30,7 @@
   </url>
   <url>
     <loc>https://jianweicheong.codeberg.page/posts/betty-hill-star-map.html</loc>
-    <lastmod>2026-09-18T14:13:25.481Z</lastmod>
+    <lastmod>2026-12-31T15:53:01.712Z</lastmod>
   </url>
   <url>
     <loc>https://jianweicheong.codeberg.page/posts/typst-lilaq.html</loc>
@@ -65,8 +69,12 @@
     <lastmod>2026-11-21T10:59:29.203Z</lastmod>
   </url>
   <url>
+    <loc>https://jianweicheong.codeberg.page/posts/geophysics-tohoku.html</loc>
+    <lastmod>2026-12-31T16:03:56.525Z</lastmod>
+  </url>
+  <url>
     <loc>https://jianweicheong.codeberg.page/posts.html</loc>
-    <lastmod>2026-12-13T16:42:44.921Z</lastmod>
+    <lastmod>2026-12-31T15:57:01.424Z</lastmod>
   </url>
   <url>
     <loc>https://jianweicheong.codeberg.page/contact.html</loc>
